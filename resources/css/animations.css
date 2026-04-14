@@ -1,0 +1,210 @@
+:root {
+    --dk:#1a2e28; --dk2:#243d35; --dk3:#2f5044;
+    --gold:#C9A227; --gold2:#e8c046;
+    --teal:#26B5B5;
+}
+
+/* ===== PAGE TRANSITION ===== */
+.page-wrapper {
+    animation: pageIn 0.5s cubic-bezier(.22,.8,.44,1) both;
+}
+@keyframes pageIn {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:none; }
+}
+
+/* ===== FLYING PLANES BACKGROUND ===== */
+.plane-scene { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.plane-wrap  { position:absolute; animation:planeGlide linear infinite; }
+@keyframes planeGlide { from{left:-80px;} to{left:calc(100% + 80px);} }
+.plane-rock  { animation:planeRock ease-in-out infinite alternate; }
+@keyframes planeRock  { from{transform:translateY(-4px) rotate(-2deg);} to{transform:translateY(4px) rotate(1deg);} }
+.plane-trail { position:absolute; height:1px; background:linear-gradient(90deg,transparent,rgba(201,162,39,0.35),transparent); animation:planeGlide linear infinite; }
+
+/* ===== CARD SLIDE-IN ===== */
+.card-animate {
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.card-animate.visible {
+    opacity:1;
+    transform:none;
+}
+.card-animate:nth-child(1){transition-delay:0.05s;}
+.card-animate:nth-child(2){transition-delay:0.15s;}
+.card-animate:nth-child(3){transition-delay:0.25s;}
+.card-animate:nth-child(4){transition-delay:0.35s;}
+.card-animate:nth-child(5){transition-delay:0.45s;}
+.card-animate:nth-child(6){transition-delay:0.55s;}
+
+/* ===== BUTTON HOVER ===== */
+.btn-anim {
+    position:relative; overflow:hidden;
+    transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-anim:hover  { transform:translateY(-2px); box-shadow:0 8px 20px rgba(30,53,48,0.25); }
+.btn-anim:active { transform:translateY(0); box-shadow:none; }
+.btn-anim::after {
+    content:''; position:absolute; inset:0;
+    background:rgba(255,255,255,0.15);
+    opacity:0; transition:opacity 0.2s;
+}
+.btn-anim:hover::after { opacity:1; }
+
+/* Gold button */
+.btn-gold {
+    background:var(--gold); color:var(--dk);
+    border:none; border-radius:10px;
+    padding:10px 22px; font-weight:700; cursor:pointer;
+}
+.btn-gold:hover { box-shadow:0 8px 20px rgba(201,162,39,0.35); }
+
+/* Green button */
+.btn-green {
+    background:var(--dk2); color:#fff;
+    border:none; border-radius:10px;
+    padding:10px 22px; font-weight:700; cursor:pointer;
+}
+
+/* ===== LOADING SPINNER ===== */
+.loader-overlay {
+    position:fixed; inset:0;
+    background:var(--dk);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    z-index:9999;
+    transition:opacity 0.4s ease;
+}
+.loader-overlay.hide { opacity:0; pointer-events:none; }
+.loader-plane {
+    animation:loaderBob 1s ease-in-out infinite alternate;
+}
+@keyframes loaderBob {
+    from { transform:translateY(-8px) rotate(-5deg); }
+    to   { transform:translateY(8px)  rotate(3deg);  }
+}
+.loader-track {
+    width:180px; height:3px;
+    background:rgba(255,255,255,0.1);
+    border-radius:99px; margin-top:20px; overflow:hidden;
+}
+.loader-bar {
+    height:100%; width:0%;
+    background:var(--gold); border-radius:99px;
+    animation:loadFill 1.2s ease forwards;
+}
+@keyframes loadFill { to { width:100%; } }
+.loader-txt {
+    color:rgba(255,255,255,0.5);
+    font-size:13px; margin-top:12px; letter-spacing:1px;
+}
+
+/* ===== STATS COUNTER ===== */
+.stat-num { transition:all 0.3s ease; }
+
+/* ===== NAVBAR SCROLL EFFECT ===== */
+.navbar-scroll {
+    transition:background 0.3s, box-shadow 0.3s;
+}
+.navbar-scroll.scrolled {
+    background:var(--dk2) !important;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== FLIGHT CARD ===== */
+.flight-card {
+    background:#fff; border-radius:16px;
+    border:1.5px solid #d0e8dc;
+    padding:20px 24px;
+    transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.flight-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 32px rgba(26,46,40,0.12);
+    border-color:var(--teal);
+}
+.flight-card .price-tag {
+    color:var(--gold); font-size:22px; font-weight:900;
+}
+.flight-route {
+    display:flex; align-items:center; gap:12px;
+}
+.route-line {
+    flex:1; height:1px; background:#d0e8dc; position:relative;
+}
+.route-line::after {
+    content:''; position:absolute;
+    right:0; top:-4px;
+    border-left:8px solid #d0e8dc;
+    border-top:4px solid transparent;
+    border-bottom:4px solid transparent;
+}
+
+/* ===== DASHBOARD STAT CARD ===== */
+.dash-card {
+    background:#fff; border-radius:16px;
+    border:1.5px solid #d0e8dc;
+    padding:20px;
+    transition:transform 0.2s, box-shadow 0.2s;
+}
+.dash-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 24px rgba(26,46,40,0.1);
+}
+.dash-card .icon-wrap {
+    width:44px; height:44px; border-radius:12px;
+    background:rgba(201,162,39,0.12);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+}
+.dash-card .card-val {
+    font-size:28px; font-weight:900; color:var(--dk);
+}
+.dash-card .card-lbl {
+    font-size:12px; color:#7a9e90; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.8px;
+}
+
+/* ===== PULSE DOT (live indicator) ===== */
+.pulse-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--gold); display:inline-block;
+    animation:pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%,100%{ box-shadow:0 0 0 0 rgba(201,162,39,0.5); }
+    50%    { box-shadow:0 0 0 6px rgba(201,162,39,0); }
+}
+
+/* ===== TABLE ROW HOVER ===== */
+.table-anim tbody tr {
+    transition:background 0.2s, transform 0.2s;
+}
+.table-anim tbody tr:hover {
+    background:rgba(201,162,39,0.06);
+    transform:translateX(4px);
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast-wrap {
+    position:fixed; bottom:24px; right:24px; z-index:9999;
+    display:flex; flex-direction:column; gap:10px;
+}
+.toast {
+    background:var(--dk2); color:#fff;
+    padding:12px 20px; border-radius:12px;
+    font-size:13px; font-weight:600;
+    border-left:3px solid var(--gold);
+    animation:toastIn 0.4s cubic-bezier(.22,.8,.44,1) both;
+    min-width:220px;
+}
+.toast.success { border-left-color:#26B5B5; }
+.toast.error   { border-left-color:#E53E3E; }
+@keyframes toastIn {
+    from { opacity:0; transform:translateX(40px); }
+    to   { opacity:1; transform:none; }
+}
+@keyframes toastOut {
+    to { opacity:0; transform:translateX(40px); }
+}
